@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Find and book professional barbers across Nigeria. Choose home barber services or visit a barbershop near you with Ezitech042.">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>Ezitech042 | Find & Book Barbers Across Nigeria</title>
+
+    <link rel="icon" href="./image/logo.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="./marketplace.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="mp-header">
+
+        <nav class="mp-nav">
+
+            <a href="index.html" class="mp-logo">
+                EZITECH042
+                <span>BARBER MARKETPLACE</span>
+            </a>
+
+            <button class="mp-menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="mp-nav-links" id="navLinks">
+                <a href="#find-barber">Find a Barber</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#services">Services</a>
+                <a href="#join-barber">For Barbers</a>
+            </div>
+
+            <div class="mp-nav-actions" id="accountNavActions">
+
+                <a href="#customer-access" class="mp-login" id="navSignInLink">
+                    Sign In
+                </a>
+
+                <a href="#customer-access" class="mp-login" id="navSignUpLink">
+                    Sign Up
+                </a>
+
+                <a href="#" class="mp-login" id="navLogoutLink" hidden>
+                    Logout
+                </a>
+
+                <a href="#barber-registration" class="mp-nav-button">
+                    Join as Barber
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="mp-hero">
+
+            <div class="mp-hero-overlay"></div>
+
+            <div class="mp-hero-content">
+
+                <div class="mp-label">
+                    NIGERIA'S BARBER BOOKING MARKETPLACE
+                </div>
+
+                <h1>
+                    YOUR STYLE.<br>
+                    YOUR BARBER.<br>
+                    <span>YOUR LOCATION.</span>
+                </h1>
+
+                <p class="mp-hero-description">
+                    Find professional barbers around you.
+                    Book a barber to visit your home or reserve
+                    an appointment at your favourite barbershop.
+                </p>
+
+
+                <!-- BARBER SEARCH FORM -->
+                <div class="mp-search-box" id="find-barber">
+
+                    <div class="mp-search-grid">
+
+                        <div class="mp-form-group">
+
+                            <label for="state">State</label>
+
+                            <select id="state" required>
+                                <option value="">Loading states...</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="mp-form-group">
+
+                            <label for="city">LGA / Area Council</label>
+
+                            <select id="city" disabled>
+                                <option value="">Select a state first</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="mp-form-group">
+
+                            <label for="serviceType">Booking preference</label>
+
+                            <select id="serviceType">
+                                <option value="all">Any option</option>
+                                <option value="home">Home service</option>
+                                <option value="shop">Visit a shop</option>
+                            </select>
+
+                        </div>
+
+
+                        <button type="button" id="searchBarbers" class="mp-search-button">
+                            Find Barbers
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH STATUS -->
+                <p class="mp-search-notice" id="searchNotice" role="status">
+                    Discover professional barbers across Nigeria.
+                </p>
+
+
+                <div class="mp-hero-options">
+                    <span>✓ Verified barbers</span>
+                    <span>✓ Home service</span>
+                    <span>✓ Shop appointments</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BARBER SEARCH RESULTS -->
+        <section class="mp-section mp-results-section" id="barberResultsSection" hidden>
+
+            <div class="mp-container">
+
+                <div class="mp-section-heading">
+
+                    <h2>Available Barbers</h2>
+
+                    <p id="barberResultsSummary">
+                        Discover verified professionals in your selected area.
+                    </p>
+
+                </div>
+
+
+                <!-- PROFESSIONAL CARDS INSERTED BY JAVASCRIPT -->
+                <div id="barberResults" class="mp-results-grid">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKING OPTIONS -->
+        <section class="mp-options" id="services">
+
+            <div class="mp-section-heading">
+
+                <span>BOOK YOUR WAY</span>
+
+                <h2>WHERE WOULD YOU LIKE YOUR HAIRCUT?</h2>
+
+                <p>
+                    Professional grooming, wherever you feel comfortable.
+                </p>
+
+            </div>
+
+
+            <div class="mp-options-grid">
+
+                <article class="mp-option-card">
+
+                    <img src="./image/Haircut.jpg" alt="Professional barber providing a haircut">
+
+                    <div class="mp-option-content">
+
+                        <span>01 / HOME SERVICE</span>
+
+                        <h3>Barber Comes To You</h3>
+
+                        <p>
+                            Enjoy professional grooming from the comfort
+                            of your home, office or preferred location.
+                        </p>
+
+                        <a href="#find-barber">
+                            Find Home-Service Barbers →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="mp-option-card">
+
+                    <img src="./image/Shavingme.jpg" alt="Professional barbershop shaving service">
+
+                    <div class="mp-option-content">
+
+                        <span>02 / SHOP APPOINTMENT</span>
+
+                        <h3>Visit A Barbershop</h3>
+
+                        <p>
+                            Discover barbershops around your location
+                            and reserve your preferred appointment.
+                        </p>
+
+                        <a href="#find-barber">
+                            Explore Barbershops →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="mp-how" id="how-it-works">
+
+            <div class="mp-section-heading">
+
+                <span>SIMPLE BOOKING</span>
+
+                <h2>GET YOUR NEXT HAIRCUT IN 4 STEPS</h2>
+
+                <p>
+                    Finding a professional barber should be easy.
+                </p>
+
+            </div>
+
+
+            <div class="mp-steps">
+
+                <article class="mp-step">
+
+                    <div class="mp-step-number">01</div>
+
+                    <h3>Find a Barber</h3>
+
+                    <p>
+                        Search for barbers in your city or neighbourhood.
+                    </p>
+
+                </article>
+
+
+                <article class="mp-step">
+
+                    <div class="mp-step-number">02</div>
+
+                    <h3>Choose a Service</h3>
+
+                    <p>
+                        Select your haircut, preferred price and booking type.
+                    </p>
+
+                </article>
+
+
+                <article class="mp-step">
+
+                    <div class="mp-step-number">03</div>
+
+                    <h3>Book an Appointment</h3>
+
+                    <p>
+                        Select a date and available time with your barber.
+                    </p>
+
+                </article>
+
+
+                <article class="mp-step">
+
+                    <div class="mp-step-number">04</div>
+
+                    <h3>Enjoy Your Cut</h3>
+
+                    <p>
+                        Meet your barber at home or visit their shop.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BARBER REGISTRATION INVITATION -->
+        <section class="mp-barber-cta" id="join-barber">
+
+            <div class="mp-barber-content">
+
+                <span>FOR PROFESSIONAL BARBERS</span>
+
+                <h2>ARE YOU A BARBER?</h2>
+
+                <p>
+                    Grow your barbering business with Ezitech042.
+                    Register your profile, showcase your work,
+                    receive customer bookings and reach clients
+                    across Nigeria.
+                </p>
+
+
+                <ul>
+                    <li>✓ Create your professional barber profile</li>
+                    <li>✓ Set your own services and prices</li>
+                    <li>✓ Accept home-service and shop bookings</li>
+                    <li>✓ Manage your appointments</li>
+                </ul>
+
+
+                <a href="#barber-registration" class="mp-join-button">
+                    Register as a Barber →
+                </a>
+
+            </div>
+
+
+            <div class="mp-barber-image">
+
+                <img src="./image/Hair Styling.jpg" alt="Professional barber styling a customer's hair">
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER ACCOUNT ACCESS -->
+        <section class="mp-account" id="customer-access">
+
+            <div class="mp-container">
+
+                <span>YOUR EZITECH042 ACCOUNT</span>
+
+                <h2>YOUR NEXT FRESH CUT STARTS HERE.</h2>
+
+                <p>
+                    Create an account to access the Ezitech042 marketplace.
+                    Already registered? Sign in to continue.
+                </p>
+
+
+                <div class="mp-account-grid">
+
+                    <!-- CUSTOMER REGISTRATION -->
+                    <div class="mp-account-card">
+
+                        <h3>Create Your Account</h3>
+
+                        <p>
+                            New to Ezitech042? Register as a customer.
+                            You can also apply to become a professional later.
+                        </p>
+
+                        <form id="accountRegistrationForm">
+
+                            <div class="mp-form-group">
+
+                                <label for="registerFirstName">First Name</label>
+
+                                <input type="text" id="registerFirstName" name="first_name"
+                                    placeholder="Enter your first name" autocomplete="given-name" required>
+
+                            </div>
+
+
+                            <div class="mp-form-group">
+
+                                <label for="registerLastName">Last Name</label>
+
+                                <input type="text" id="registerLastName" name="last_name"
+                                    placeholder="Enter your last name" autocomplete="family-name" required>
+
+                            </div>
+
+
+                            <div class="mp-form-group">
+
+                                <label for="registerEmail">Email Address</label>
+
+                                <input type="email" id="registerEmail" name="email" placeholder="ezitech042@gmail.com"
+                                    autocomplete="email" required>
+
+                            </div>
+
+
+                            <div class="mp-form-group">
+
+                                <label for="registerPhone">Phone Number</label>
+
+                                <input type="tel" id="registerPhone" name="phone_number"
+                                    placeholder="Enter your phone number" autocomplete="tel">
+
+                            </div>
+
+
+                            <div class="mp-form-group">
+
+                                <label for="registerPassword">Password</label>
+
+                                <input type="password" id="registerPassword" name="password"
+                                    placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password"
+                                    required>
+
+                            </div>
+
+
+                            <button type="submit" id="registerAccountButton" class="mp-search-button">
+                                Create Account
+                            </button>
+
+                            <p id="registrationMessage" role="status" aria-live="polite">
+                            </p>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- CUSTOMER LOGIN -->
+                    <div class="mp-account-card">
+
+                        <h3>Welcome Back</h3>
+
+                        <p>
+                            Sign in to access your Ezitech042 account.
+                        </p>
+
+                        <form id="accountLoginForm">
+
+                            <div class="mp-form-group">
+
+                                <label for="loginEmail">Email Address</label>
+
+                                <input type="email" id="loginEmail" name="email" placeholder="ezitech042@gmail.com"
+                                    autocomplete="email" required>
+
+                            </div>
+
+
+                            <div class="mp-form-group">
+
+                                <label for="loginPassword">Password</label>
+
+                                <input type="password" id="loginPassword" name="password"
+                                    placeholder="Enter your password" autocomplete="current-password" required>
+
+                            </div>
+
+
+                            <button type="submit" id="loginAccountButton" class="mp-search-button">
+                                Sign In
+                            </button>
+
+                            <p id="loginMessage" role="status" aria-live="polite">
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFESSIONAL REGISTRATION -->
+        <section class="mp-section mp-professional-registration" id="barber-registration" hidden>
+
+            <div class="mp-container">
+
+                <div class="mp-section-heading">
+
+                    <span>JOIN OUR PROFESSIONAL NETWORK</span>
+
+                    <h2>REGISTER AS A PROFESSIONAL</h2>
+
+                    <p>
+                        Create your professional profile and tell customers
+                        where they can find you or request your services.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGGED-IN ACCOUNT INFORMATION -->
+                <div id="onboardingAccountInfo" class="mp-account-info" hidden>
+                </div>
+
+
+                <!-- STEP 1: PROFESSIONAL PROFILE -->
+                <div id="professionalProfileStep" class="mp-onboarding-card">
+
+                    <!-- ADMINISTRATOR CORRECTION NOTICE -->
+                    <div id="professionalCorrectionNotice" class="mp-notice mp-notice-warning" hidden>
+
+                        <h4>Corrections Required</h4>
+
+                        <p>
+                            Please review the administrator's feedback below
+                            and update your application.
+                        </p>
+
+                        <p id="professionalCorrectionNotes"></p>
+
+                    </div>
+
+                    <h3>Step 1: Professional Profile</h3>
+
+                    <p>
+                        Tell us about your professional experience and services.
+                    </p>
+
+                    <form id="professionalApplicationForm">
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalDisplayName">
+                                Business or Professional Name
+                            </label>
+
+                            <input type="text" id="professionalDisplayName" name="display_name"
+                                placeholder="Example: Nelson's Grooming Studio" required>
+
+                        </div>
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalType">
+                                Professional Category
+                            </label>
+
+                            <select id="professionalType" name="professional_type" required>
+
+                                <option value="">Select your category</option>
+                                <option value="BARBER">Barber</option>
+                                <option value="HAIRSTYLIST">Hairstylist</option>
+                                <option value="MAKEUP_ARTIST">Makeup Artist</option>
+                                <option value="NAIL_TECHNICIAN">Nail Technician</option>
+                                <option value="SKINCARE_SPECIALIST">Skincare Specialist</option>
+                                <option value="LASH_TECHNICIAN">Lash Technician</option>
+                                <option value="BROW_ARTIST">Brow Artist</option>
+                                <option value="MASSAGE_THERAPIST">Massage Therapist</option>
+                                <option value="SPA_THERAPIST">Spa Therapist</option>
+                                <option value="BEAUTY_THERAPIST">Beauty Therapist</option>
+                                <option value="OTHER">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalExperience">
+                                Years of Experience
+                            </label>
+
+                            <input type="number" id="professionalExperience" name="years_of_experience" min="0" max="80"
+                                value="0" required>
+
+                        </div>
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalBio">
+                                About Your Professional Services
+                            </label>
+
+                            <textarea id="professionalBio" name="bio" rows="5" maxlength="1000"
+                                placeholder="Describe your experience and the services you provide.">
+            </textarea>
+
+                        </div>
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalServiceMode">
+                                Where Do You Provide Services?
+                            </label>
+
+                            <select id="professionalServiceMode" name="service_mode" required>
+
+                                <option value="">Select service mode</option>
+                                <option value="SALON">At my salon or shop</option>
+                                <option value="HOME">Home service only</option>
+                                <option value="BOTH">Both salon and home service</option>
+
+                            </select>
+
+                        </div>
+
+                        <button type="submit" id="submitProfessionalProfile" class="mp-search-button">
+                            Continue to Location
+                        </button>
+
+                        <p id="professionalProfileMessage" role="status" aria-live="polite">
+                        </p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- STEP 2: PROFESSIONAL LOCATION -->
+                <div id="professionalLocationStep" class="mp-onboarding-card" hidden>
+
+                    <h3>Step 2: Add Your Service Location</h3>
+
+                    <p>
+                        Select the state and LGA where you operate.
+                        You can add more than one location.
+                    </p>
+
+                    <form id="professionalLocationForm">
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalLocationType">
+                                Location Type
+                            </label>
+
+                            <select id="professionalLocationType" name="location_type" required>
+
+                                <option value="">Select location type</option>
+                                <option value="SALON">Salon or Shop</option>
+                                <option value="HOME_SERVICE">Home Service Coverage</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mp-form-group" id="branchNameGroup" hidden>
+
+                            <label for="professionalBranchName">
+                                Salon or Branch Name
+                            </label>
+
+                            <input type="text" id="professionalBranchName" name="branch_name"
+                                placeholder="Enter your salon or branch name">
+
+                        </div>
+
+                        <div class="mp-form-group">
+
+                            <label for="onboardingState">State</label>
+
+                            <select id="onboardingState" name="state" required>
+
+                                <option value="">Loading states...</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mp-form-group">
+
+                            <label for="onboardingLga">
+                                LGA / Area Council
+                            </label>
+
+                            <select id="onboardingLga" name="local_government_area" disabled required>
+
+                                <option value="">Select a state first</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mp-form-group" id="streetAddressGroup" hidden>
+
+                            <label for="professionalStreetAddress">
+                                Salon Street Address
+                            </label>
+
+                            <textarea id="professionalStreetAddress" name="street_address" rows="3"
+                                placeholder="Enter your salon or shop address">
+            </textarea>
+
+                        </div>
+
+                        <button type="submit" id="saveProfessionalLocation" class="mp-search-button">
+                            Save Location
+                        </button>
+
+                        <p id="professionalLocationMessage" role="status" aria-live="polite">
+                        </p>
+
+                    </form>
+
+
+                    <!-- SAVED LOCATIONS -->
+                    <div id="savedProfessionalLocations" class="mp-saved-locations">
+                    </div>
+
+
+                    <!-- ADD ANOTHER LOCATION -->
+                    <button type="button" id="addAnotherLocation" class="mp-secondary-button" hidden>
+                        + Add Another Location
+                    </button>
+
+
+                    <!-- FINISH INITIAL REGISTRATION -->
+                    <button type="button" id="submitProfessionalApplication" class="mp-search-button" hidden>
+                        Finish Registration
+                    </button>
+
+
+                    <!-- PROFESSIONAL RESUBMISSION -->
+                    <div id="professionalResubmissionSection" hidden>
+
+                        <h3>Resubmit Your Application</h3>
+
+                        <p>
+                            Explain the changes you have made in response
+                            to the administrator's feedback.
+                        </p>
+
+                        <div class="mp-form-group">
+
+                            <label for="professionalResubmissionNotes">
+                                Changes Made
+                            </label>
+
+                            <textarea id="professionalResubmissionNotes" rows="5" maxlength="1000"
+                                placeholder="Describe the corrections you have made..." required>
+            </textarea>
+
+                        </div>
+
+                        <button type="button" id="resubmitProfessionalApplication" class="mp-search-button">
+                            Resubmit for Verification
+                        </button>
+
+                        <p id="professionalResubmissionMessage" role="status" aria-live="polite">
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLICATION STATUS -->
+                <div id="professionalApplicationStatus" class="mp-onboarding-card" hidden>
+
+                    <h3>Professional Registration Status</h3>
+
+                    <p id="professionalStatusMessage" role="status" aria-live="polite">
+                    </p>
+
+                </div>
+
+
+                <!-- BUSINESS MANAGEMENT -->
+                <section id="businessManagementSection" class="mp-onboarding-card" hidden>
+
+                    <div class="mp-section-heading">
+                        <span>BUSINESS OWNER DASHBOARD</span>
+                        <h2>Business Management</h2>
+                        <p>Manage your grooming business and the professionals working with you.</p>
+                    </div>
+
+                    <!-- BUSINESS INFORMATION -->
+                    <div id="businessInformation">
+                        <h3 id="businessManagementName">Your Business</h3>
+                        <p id="businessManagementStatus" role="status" aria-live="polite"></p>
+                        <p id="businessManagementMessage" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <!-- STAFF MANAGEMENT -->
+                    <div id="businessStaffManagement">
+
+                        <h3>Manage Your Staff</h3>
+
+                        <p>
+                            Add existing registered Ezitech042 users to your business.
+                        </p>
+
+                        <!-- ADD STAFF FORM -->
+                        <form id="businessStaffForm">
+
+                            <div class="mp-form-group">
+                                <label for="businessStaffEmail">Staff Account Email</label>
+                                <input type="email" id="businessStaffEmail" name="user_email"
+                                    placeholder="staff@example.com" required>
+                            </div>
+
+                            <div class="mp-form-group">
+                                <label for="businessStaffRole">Staff Role</label>
+
+                                <select id="businessStaffRole" name="role" required>
+                                    <option value="MANAGER">Manager</option>
+                                    <option value="BARBER">Barber</option>
+                                    <option value="HAIRSTYLIST">Hairstylist</option>
+                                    <option value="MAKEUP_ARTIST">Makeup Artist</option>
+                                    <option value="NAIL_TECHNICIAN">Nail Technician</option>
+                                    <option value="SKINCARE_SPECIALIST">Skincare Specialist</option>
+                                    <option value="LASH_TECHNICIAN">Lash Technician</option>
+                                    <option value="BROW_ARTIST">Brow Artist</option>
+                                    <option value="MASSAGE_THERAPIST">Massage Therapist</option>
+                                    <option value="SPA_THERAPIST">Spa Therapist</option>
+                                    <option value="BEAUTY_THERAPIST">Beauty Therapist</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mp-form-group">
+                                <label for="businessStaffJobTitle">Job Title</label>
+                                <input type="text" id="businessStaffJobTitle" name="job_title"
+                                    placeholder="Example: Senior Barber" required>
+                            </div>
+
+                            <button type="submit" id="addBusinessStaffButton" class="mp-search-button">
+                                Add Staff Member
+                            </button>
+
+                            <p id="businessStaffFormMessage" role="status" aria-live="polite"></p>
+
+                        </form>
+
+                        <!-- STAFF LIST -->
+                        <div id="businessStaffListContainer">
+
+                            <h3>Our Team</h3>
+
+                            <p id="businessStaffListMessage" role="status" aria-live="polite">
+                                Staff members will appear here.
+                            </p>
+
+                            <div id="businessStaffList"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="mp-footer">
+
+                    <div class="mp-footer-main">
+
+                        <div>
+
+                            <a href="#" class="mp-logo">
+                                EZITECH042
+                                <span>BARBER MARKETPLACE</span>
+                            </a>
+
+                            <p>
+                                Connecting customers with professional
+                                barbers across Nigeria.
+                            </p>
+
+                        </div>
+
+
+                        <div class="mp-footer-links">
+
+                            <h3>Explore</h3>
+
+                            <a href="#find-barber">Find a Barber</a>
+                            <a href="#services">Our Services</a>
+                            <a href="#how-it-works">How It Works</a>
+
+                        </div>
+
+
+                        <div class="mp-footer-links">
+
+                            <h3>Partners</h3>
+
+                            <a href="#barber-registration">Register as a Professional</a>
+                            <a href="#customer-access">Customer Account</a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mp-footer-bottom">
+                        © 2026 Ezitech042 Technologies. All rights reserved.
+                    </div>
+
+                </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./marketplace.js"></script>
+
+</body>
+
+</html>
